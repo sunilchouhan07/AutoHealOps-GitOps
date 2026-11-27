@@ -11,7 +11,7 @@ postgres:
 backend:
   replicaCount: 2
   image: 
-    repository: sunilchouhan07/ems-backend
+    repository: sunilchouha/ems-backend
     tag: latest
     pullPolicy: IfNotPresent
   port: 5000
@@ -27,7 +27,7 @@ backend:
 frontend:
   replicaCount: 2
   image:
-    repository: sunilchouhan07/ems-frontend
+    repository: sunilchouha/ems-frontend
     tag: latest
     pullPolicy: IfNotPresent
   port: 80
