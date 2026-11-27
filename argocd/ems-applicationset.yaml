@@ -1,0 +1,49 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: ems-environments
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: ems-dev
+            valuesFile: values-dev.yaml
+          
+          - env: prod
+            namespace: ems-prod
+            valuesFile: values-prod.yaml
+  
+  template:
+    metadata:
+      name: 'ems-{{ .env }}'
+      namespace: argocd
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
+      
+    spec:
+      project: autohealops
+      source:
+        repoURL: https://github.com/sunilchouhan07/AutoHealOps-GitOps.git
+        targetRevision: main
+        path: charts/ems
+        helm:
+          releaseName: 'ems-{{ .env }}'
+          valuesFiles:
+            - values.yaml
+            - '{{ .valuesFile }}'
+      
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ .namespace }}'
+      
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

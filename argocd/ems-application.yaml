@@ -3,9 +3,11 @@ kind: Application
 metadata:
   name: ems-platform
   namespace: argocd 
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 
 spec:
-  project: default
+  project: autohealops
   source:
     repoURL: https://github.com/sunilchouhan07/AutoHealOps-GitOps.git
     targetRevision: main
