@@ -33,7 +33,7 @@ spec:
         path: charts/ems
         helm:
           releaseName: 'ems-{{ .env }}'
-          valuesFiles:
+          valueFiles:
             - values.yaml
             - '{{ .valuesFile }}'
       
