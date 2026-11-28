@@ -1,7 +1,9 @@
 backend:
   replicaCount: 1
-
-
+  image:
+    tag: e70ba36
 frontend:
   replicaCount: 1
   nodePort: 30081
+  image:
+    tag: e70ba36
