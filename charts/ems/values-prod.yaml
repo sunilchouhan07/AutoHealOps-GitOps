@@ -4,3 +4,4 @@ backend:
 
 frontend:
   replicaCount: 2
+  nodePort: 30080
